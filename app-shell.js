@@ -510,7 +510,7 @@
     if (document.getElementById("scriptBarra")) return;
     const s = document.createElement("script");
     s.id = "scriptBarra";
-    s.src = "barra.js?v=1";
+    s.src = "barra.js?v=2";
     document.head.appendChild(s);
   })();
 

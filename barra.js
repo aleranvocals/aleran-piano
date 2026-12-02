@@ -18,7 +18,7 @@
   const CLAVE_BPM = "aleran-metronomo-bpm"; // la misma que audio.js
   const BPM_MIN = 40;
   const BPM_MAX = 220;
-  const VERSION_AUDIO = "17";
+  const VERSION_AUDIO = "18";
   const VERSION_TECLADO = "14";
   const NOMBRES = ["Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"];
   const ES_NEGRA = new Set([1, 3, 6, 8, 10]);
@@ -427,7 +427,15 @@
     const pasos = crear("div", "stepper barra-met-pasos");
     pasos.append(met.menos, met.valor, met.mas);
     caja.append(met.toggle, pasos, unidad, met.punto);
-    s.append(caja, met.dueno);
+    // Interruptor: ¿sigue sonando si quitas la página de la vista (otra pestaña, otro programa, minimizar)?
+    met.fondo = boton("barra-met-fondo", "", "");
+    met.fondo.addEventListener("click", () => {
+      const motor = window.MetronomoEngine;
+      if (!motor || !motor.fijarEnFondo) return;
+      motor.fijarEnFondo(!motor.enFondo());
+      pintarMetronomo();
+    });
+    s.append(caja, met.fondo, met.dueno);
 
     met.toggle.addEventListener("click", async () => {
       try {
@@ -469,6 +477,15 @@
     met.valor.textContent = String(e.activo ? e.bpm : limitar(bpmGuardado(), BPM_MIN, BPM_MAX));
     met.menos.disabled = ejercicio;
     met.mas.disabled = ejercicio;
+    if (met.fondo) {
+      const enFondo = !motor || !motor.enFondo || motor.enFondo();
+      met.fondo.classList.toggle("activo", enFondo);
+      met.fondo.setAttribute("aria-pressed", String(enFondo));
+      met.fondo.textContent = enFondo ? "Suena fuera de la página" : "Calla fuera de la página";
+      met.fondo.title = enFondo
+        ? "Sigue sonando aunque cambies de pestaña o de programa. Toca para que calle."
+        : "Se para al cambiar de pestaña o de programa. Toca para que siga sonando.";
+    }
     met.dueno.textContent = e.activo && e.dueno && e.dueno !== "barra" ? `Suena el de ${NOMBRE_DUENO[e.dueno] || "esta página"}` : "";
     raiz.classList.toggle("met-en-marcha", Boolean(e.activo));
   }

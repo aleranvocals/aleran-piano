@@ -548,6 +548,18 @@ async function reproducirRitmo(eventos, volumen, callbacks = {}) {
 // programar el siguiente. Así el tempo no se acumula ni se desvía.
 
 const METRONOMO_ANTICIPO_S = 0.12; // cuánto se programa por delante
+// Con la pestaña oculta o el navegador minimizado, los temporizadores van frenados (hasta 1 vez por segundo):
+// se programa más por delante para que el clic no se corte ni se desordene.
+const METRONOMO_ANTICIPO_OCULTO_S = 2.5;
+// ¿Sigue sonando el metrónomo si quitas la página de la vista (otra pestaña, otro programa, minimizar)? Por defecto, sí.
+const CLAVE_MET_FONDO = "aleran-metronomo-fondo";
+let metronomoEnFondo = true;
+try {
+  metronomoEnFondo = localStorage.getItem(CLAVE_MET_FONDO) !== "0";
+} catch {
+  /* por defecto suena */
+}
+const metronomoNodos = new Set(); // clics ya programados, para cortarlos al parar
 const METRONOMO_INTERVALO_MS = 25; // cada cuánto se revisa si toca programar más
 
 let metronomoActivo = false;
@@ -576,6 +588,8 @@ function reproducirClicMetronomo(ctx, tiempo, acento) {
   osc.connect(gain).connect(ctx.destination);
   osc.start(tiempo);
   osc.stop(tiempo + 0.06);
+  metronomoNodos.add(osc);
+  osc.onended = () => metronomoNodos.delete(osc);
 }
 
 // Estado único del metrónomo en toda la web: solo hay un motor, y cada sitio que lo arranca (la barra de abajo,
@@ -663,7 +677,8 @@ function iniciarMetronomo(bpm, acentoCada, onPulso, dueno = "pagina") {
 
   function programar() {
     if (!metronomoActivo || miGeneracion !== metronomoGeneracion) return;
-    while (metronomoSiguienteTiempo < ctx.currentTime + METRONOMO_ANTICIPO_S) {
+    const anticipo = document.hidden ? METRONOMO_ANTICIPO_OCULTO_S : METRONOMO_ANTICIPO_S;
+    while (metronomoSiguienteTiempo < ctx.currentTime + anticipo) {
       const acento = metronomoAcentoCada > 0 && metronomoContadorPulso % metronomoAcentoCada === 0;
       reproducirClicMetronomo(ctx, metronomoSiguienteTiempo, acento);
       const retrasoMs = Math.max(0, (metronomoSiguienteTiempo - ctx.currentTime) * 1000);
@@ -683,6 +698,7 @@ function iniciarMetronomo(bpm, acentoCada, onPulso, dueno = "pagina") {
     }
     metronomoTimerId = setTimeout(programar, METRONOMO_INTERVALO_MS);
   }
+  metronomoProgramar = programar;
   programar();
   avisarMetronomo("iniciar");
 }
@@ -697,16 +713,38 @@ function detenerMetronomo(dueno, sinAviso) {
   metronomoGeneracion++;
   if (metronomoTimerId) clearTimeout(metronomoTimerId);
   metronomoTimerId = null;
+  // Corta los clics ya programados por delante (con la página oculta pueden ser 2-3 s).
+  metronomoNodos.forEach((osc) => {
+    try {
+      osc.stop(0);
+    } catch {
+      /* ya había terminado */
+    }
+  });
+  metronomoNodos.clear();
   metronomoDueno = null;
   metronomoOnPulso = null;
   if (estaba && !sinAviso) avisarMetronomo("detener", { duenoAnterior });
 }
 
-// --- Al ocultar la pestaña, el metrónomo se para ------------------------
+// --- Al ocultar la pestaña: sigue sonando (por defecto) o se para ----------
+// Con «sonar en otra pestaña» activado (lo normal), el metrónomo libre sigue aunque cambies de pestaña o de programa.
+// Los de ejercicio (Cifrado, ruleta de Ritmo) se paran siempre: el ejercicio no puede seguir sin verse.
 // En segundo plano el navegador frena los temporizadores y el clic se desordena (o sigue sonando sin que se vea).
 // Se para del todo y, al volver, un aviso breve deja reanudarlo con el mismo tempo.
 let metronomoPausadoOculto = null;
 let avisoMetronomoEl = null;
+let metronomoProgramar = null;
+
+function fijarMetronomoEnFondo(si) {
+  metronomoEnFondo = Boolean(si);
+  try {
+    localStorage.setItem(CLAVE_MET_FONDO, metronomoEnFondo ? "1" : "0");
+  } catch {
+    /* vale para esta visita */
+  }
+  avisarMetronomo("fondo");
+}
 
 function cerrarAvisoMetronomo() {
   if (avisoMetronomoEl) avisoMetronomoEl.remove();
@@ -750,6 +788,15 @@ function mostrarAvisoMetronomo(pausado) {
 function metronomoAlCambiarVisibilidad() {
   if (document.hidden) {
     if (!metronomoActivo) return;
+    if (metronomoEnFondo && !DUENOS_EJERCICIO.has(metronomoDueno)) {
+      // Sigue: reprograma ya con el anticipo largo antes de que el navegador frene los temporizadores.
+      if (metronomoTimerId) clearTimeout(metronomoTimerId);
+      const gen = metronomoGeneracion;
+      metronomoTimerId = setTimeout(() => {
+        if (gen === metronomoGeneracion && metronomoActivo && metronomoProgramar) metronomoProgramar();
+      }, 0);
+      return;
+    }
     metronomoPausadoOculto = { bpm: metronomoBpm, acento: metronomoAcentoCada, onPulso: metronomoOnPulso, dueno: metronomoDueno };
     detenerMetronomo(undefined, true);
     avisarMetronomo("oculto", { duenoAnterior: metronomoPausadoOculto.dueno });
@@ -1035,6 +1082,8 @@ window.MetronomoEngine = {
   ajustarBpm: ajustarBpmMetronomo,
   ajustarAcento: ajustarAcentoMetronomo,
   ajustarVolumen: ajustarVolumenMetronomo,
+  enFondo: () => metronomoEnFondo,
+  fijarEnFondo: fijarMetronomoEnFondo,
 };
 window.MicrofonoEngine = {
   disponible: microfonoDisponible,

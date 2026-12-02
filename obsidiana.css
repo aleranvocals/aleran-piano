@@ -536,6 +536,8 @@ body.con-barra { padding-bottom: calc(var(--barra-h, 0px) + 8px); }
 .barra-met-punto { width: 18px; height: 18px; border-radius: 50%; background: var(--line); flex: none; }
 .barra-met-dueno { margin: 0.3rem 0 0; text-align: center; font-size: 0.78rem; color: var(--muted); min-height: 0; }
 .barra-met-dueno:empty { display: none; }
+.barra-met-fondo { display: block; margin: 0.45rem auto 0; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--o-boton); color: var(--muted); font: 500 0.75rem var(--font-body); cursor: pointer; }
+.barra-met-fondo.activo { color: var(--bone); border-color: var(--crimson); }
 
 /* Piano de 2 octavas */
 .barra-teclado { display: flex; height: 110px; margin: 0 auto 4px; max-width: 640px; touch-action: none; -webkit-user-select: none; user-select: none; }
