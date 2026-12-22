@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="fonts/fuentes.css?v=1" />
 <link rel="stylesheet" href="style.css?v=36" />
 <link rel="stylesheet" href="rediseno.css?v=15" />
-<link rel="stylesheet" href="obsidiana.css?v=24" />
+<link rel="stylesheet" href="obsidiana.css?v=25" />
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#93172c" />
 <link rel="icon" href="favicon.ico" />
@@ -165,7 +165,7 @@
   </button>
   <div class="piano-flotante-cuerpo" id="pianoFlotanteCuerpo">
     <p class="piano-flotante-ayuda"><span class="ayuda-larga">Toca una nota de la letra y luego una tecla. Varias teclas seguidas arman un melisma.</span><span class="ayuda-corta">Toca una nota de la letra y luego una tecla. Varias teclas seguidas arman un melisma.</span></p>
-    <div class="piano-contenedor" id="pianoContenedor">
+    <div class="piano-contenedor" id="pianoContenedor" tabindex="0" role="region" aria-label="Teclado de piano">
       <div class="piano" id="piano"></div>
     </div>
     <input type="range" id="pianoDesplazamiento" class="piano-slider" min="0" max="1000" value="0" aria-label="Desplazar el teclado" />
@@ -181,7 +181,7 @@
 <script src="escalas.js?v=9"></script>
 <script src="app-shell.js?v=13"></script>
 <script src="audio.js?v=18"></script>
-<script src="teclado.js?v=14"></script>
+<script src="teclado.js?v=15"></script>
 <script src="cifrado.js?v=30"></script>
 <script src="cifrado-nube.js?v=2"></script>
 <script src="tema.js?v=1"></script>

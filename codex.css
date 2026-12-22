@@ -171,3 +171,6 @@
 .tipo-macros .cx-pie { left: 60px; right: 60px; }
 .tipo-macros:not(.cx-diapo) .cx-pie .cx-contacto { display: none; }
 .tipo-macros .cx-caja[style*="left:390px"] ~ .cx-pie { justify-content: space-between; }
+
+/* Reserva el sitio de la lámina para que la página no salte al pintarla. */
+.codex-escenario { min-height: 60vh; }

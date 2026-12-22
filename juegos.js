@@ -209,7 +209,7 @@
       const blancasEnRango = [];
       for (let m = desde; m <= hasta; m++) if (![1, 3, 6, 8, 10].includes(mod12(m))) blancasEnRango.push(m);
       const ANCHO = 44; // ancho de una tecla blanca
-      cont.innerHTML = `<div class="scroll"><div class="teclas" style="width:${blancasEnRango.length * ANCHO}px"></div></div><div class="estado-midi" id="pianoEstado"></div>`;
+      cont.innerHTML = `<div class="scroll" tabindex="0" role="region" aria-label="Teclado (desplázate)"><div class="teclas" style="width:${blancasEnRango.length * ANCHO}px"></div></div><div class="estado-midi" id="pianoEstado"></div>`;
       const fila = cont.querySelector(".teclas");
       const nBlancas = new Map();
       blancasEnRango.forEach((m, i) => {

@@ -110,6 +110,10 @@ function inicializarPiano(manejarClic) {
   // Precarga las muestras cuando el navegador esté ocioso (no compite con el
   // dibujado de la página) para que la primera tecla suene sin esperar.
   const precargar = () => {
+    // Con «ahorro de datos» o una conexión muy lenta no se bajan los 5 MB del piano por adelantado:
+    // se descargan al tocar la primera nota.
+    const red = navigator.connection;
+    if (red && (red.saveData || /2g/.test(red.effectiveType || ""))) return;
     if (window.PianoEngine && window.PianoEngine.precargarPiano) window.PianoEngine.precargarPiano();
   };
   if ("requestIdleCallback" in window) window.requestIdleCallback(precargar, { timeout: 2500 });

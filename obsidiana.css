@@ -14,7 +14,7 @@
   --line: #322423;
   --bone: #f2e9e4;
   --bone-dim: #a8968f;
-  --muted: #8f7d77;
+  --muted: #a08e88;
   --crimson: #93172c;
   --crimson-bright: #c02241;
   --font-display: "Cinzel", "Cormorant Garamond", serif;
@@ -316,6 +316,8 @@ input[type="range"]::-moz-range-thumb {
 /* --- Barra fija de herramientas (rango, micro, MIDI) ----------------------------------------- */
 .dock { background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--o-borde); }
 .chip-dock { border-radius: 999px; font-weight: 600; }
+/* Hueco de la barra «Mi rango / Micrófono» (la pone app-shell.js) para que la página no salte al cargar. */
+.nav-principal:not(:has(+ .dock)) { margin-bottom: 57px; }
 
 @media (max-width: 480px) {
   .cabecera h1 { font-size: 1.12rem; letter-spacing: 0.12em; }
