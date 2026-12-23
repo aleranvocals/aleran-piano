@@ -602,3 +602,6 @@ body.barra-piano-pagina #pianoFlotante { display: none; }
   .tabs-fichas .tab, .tabs-fichas .subtab { font-size: 0.76rem; padding-inline: 0.2rem; }
   .boton { padding-inline: 0.85rem; }
 }
+/* Icono solo dentro de un círculo o encima del texto: sin el margen que lo separa cuando va al lado. */
+.hub-icono .ico-l, .ficha-icono .ico-l, .icono-solo .ico-l, .boton-tema .ico-l, .acciones-voz .boton .ico-l:only-child { margin: 0; }
+@media (max-width: 480px) { .nav-principal .ico-l { margin-left: 0; margin-right: 0; } }

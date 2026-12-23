@@ -5,6 +5,7 @@
   "use strict";
   var ICONOS = {
   "nota": "<path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\"/>",
+  "mezcla": "<path d=\"M6 4v16M12 4v16M18 4v16\"/><path d=\"M4 9h4M10 15h4M16 8h4\"/>",
   "azar": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><circle cx=\"9\" cy=\"9\" r=\".9\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"9\" r=\".9\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\".9\" fill=\"currentColor\"/><circle cx=\"9\" cy=\"15\" r=\".9\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"15\" r=\".9\" fill=\"currentColor\"/>",
   "escalas": "<path d=\"M3 20h5v-4h5v-4h5V8h3\"/><path d=\"M3 20V4\"/>",
   "mi-melodia": "<path d=\"M4 20l1-4L16 5l3 3L8 19z\"/><path d=\"M14 7l3 3\"/>",
@@ -107,6 +108,7 @@
   "🗓": "horario",
   "🎭": "efectos",
   "🧪": "beta",
+  "🎚": "mezcla",
   "☀": "sol",
   "🌙": "luna"
 };
