@@ -591,3 +591,14 @@ body.barra-piano-pagina #pianoFlotante { display: none; }
   #tarjetasProgreso:empty { min-height: 465px; }
   #logrosLista:empty { min-height: 585px; }
 }
+
+/* --- Botones centrados y cómodos para el dedo -------------------------------------- */
+.tabs-fichas .tab, .tabs-fichas .subtab { justify-content: center; }
+.boton { text-wrap: balance; }
+.ayuda-btn { width: 26px; height: 26px; position: relative; flex: none; }
+.ayuda-btn::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+.salud-cerrar { min-width: 36px; min-height: 36px; }
+@media (max-width: 400px) {
+  .tabs-fichas .tab, .tabs-fichas .subtab { font-size: 0.76rem; padding-inline: 0.2rem; }
+  .boton { padding-inline: 0.85rem; }
+}

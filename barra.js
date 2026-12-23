@@ -499,7 +499,7 @@
   }
 
   function conectarMotor() {
-    if (motorConectado || !window.MetronomoEngine || !window.MetronomoEngine.alCambiar) return;
+    if (motorConectado || !met.toggle || !window.MetronomoEngine || !window.MetronomoEngine.alCambiar) return;
     motorConectado = true;
     window.MetronomoEngine.alCambiar(pintarMetronomo);
     window.MetronomoEngine.alPulso(latir);
