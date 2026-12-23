@@ -574,3 +574,20 @@ body.barra-piano-pagina #pianoFlotante { display: none; }
   .nav-principal:not(.nav-compacto) a { flex-direction: column; gap: 2px; padding: 0.4rem 0.2rem; font-size: 0.78rem; line-height: 1.15; }
   .nav-principal:not(.nav-compacto) a .ico-l { margin-right: 0; }
 }
+
+/* Listas que rellena un script: mientras están vacías guardan su sitio, para que lo de debajo no salte al cargar. */
+:is(#glosarioLista, #catalogoLista, #revFilas, #opcionesGuia):empty { min-height: 100vh; }
+:is(#capasTomaCaja, #revTomaCaja):empty { min-height: 83px; }
+#capasLista:empty { min-height: 249px; }
+#retosPagina:empty, #retoProgreso:empty { min-height: 151px; }
+#retosAnteriores:empty { min-height: 174px; }
+#tarjetasProgreso:empty { min-height: 238px; }
+#calendarioRacha:empty { min-height: 139px; }
+#logrosLista:empty { min-height: 325px; }
+@media (max-width: 480px) {
+  #capasLista:empty { min-height: 315px; }
+  #retosPagina:empty, #retoProgreso:empty { min-height: 201px; }
+  #retosAnteriores:empty { min-height: 258px; }
+  #tarjetasProgreso:empty { min-height: 465px; }
+  #logrosLista:empty { min-height: 585px; }
+}

@@ -173,4 +173,6 @@
 .tipo-macros .cx-caja[style*="left:390px"] ~ .cx-pie { justify-content: space-between; }
 
 /* Reserva el sitio de la lámina para que la página no salte al pintarla. */
-.codex-escenario { min-height: 60vh; }
+.codex-escenario:has(#codexLamina:empty) { min-height: 100vh; }
+#codexLista:empty { min-height: 90px; }
+@media (max-width: 480px) { #codexLista:empty { min-height: 212px; } }
